@@ -1,0 +1,593 @@
+/* 
+ * Estilos para el componente Register
+ * Diseño ecológico/agrícola con tonos verdes
+ * 100% Responsive - Optimizado para móvil
+ */
+
+/* Variables CSS - Paleta de colores ecológica */
+:root {
+  --primary-green: #2E7D32;
+  --secondary-green: #4CAF50;
+  --light-green: #81C784;
+  --pale-green: #C8E6C9;
+  --dark-green: #1B5E20;
+  --white: #FFFFFF;
+  --off-white: #F5F5F5;
+  --gray-light: #E0E0E0;
+  --gray-medium: #757575;
+  --error-red: #D32F2F;
+  --success-green: #388E3C;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 6px 25px rgba(0, 0, 0, 0.15);
+  --border-radius: 12px;
+  --transition: all 0.3s ease;
+}
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Contenedor principal */
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--pale-green) 0%, var(--off-white) 50%, var(--white) 100%);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Elementos decorativos de fondo */
+.register-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rice-plant-left,
+.rice-plant-right {
+  position: absolute;
+  font-size: 80px;
+  opacity: 0.15;
+  animation: sway 3s ease-in-out infinite;
+}
+
+.rice-plant-left {
+  left: -20px;
+  top: 5%;
+  transform: rotate(-15deg);
+}
+
+.rice-plant-right {
+  right: -20px;
+  bottom: 10%;
+  transform: rotate(15deg);
+  animation-delay: -1.5s;
+}
+
+.leaf {
+  position: absolute;
+  font-size: 40px;
+  opacity: 0.1;
+  animation: float 4s ease-in-out infinite;
+}
+
+.leaf-1 {
+  top: 15%;
+  right: 8%;
+  animation-delay: -2s;
+}
+
+.leaf-2 {
+  bottom: 25%;
+  left: 5%;
+}
+
+/* Animaciones */
+@keyframes sway {
+  0%, 100% {
+    transform: rotate(-15deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+/* Tarjeta del formulario */
+.register-card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: 32px;
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+  z-index: 1;
+  animation: slideUp 0.5s ease-out;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scrollbar personalizado */
+.register-card::-webkit-scrollbar {
+  width: 6px;
+}
+
+.register-card::-webkit-scrollbar-track {
+  background: var(--gray-light);
+  border-radius: 3px;
+}
+
+.register-card::-webkit-scrollbar-thumb {
+  background: var(--secondary-green);
+  border-radius: 3px;
+}
+
+/* Tarjeta de éxito */
+.success-card {
+  text-align: center;
+  padding: 50px 32px;
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  background: var(--secondary-green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  font-size: 40px;
+  color: var(--white);
+  animation: scaleIn 0.4s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.success-card h2 {
+  color: var(--dark-green);
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.success-card p {
+  color: var(--gray-medium);
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.redirect-text {
+  font-size: 14px;
+  color: var(--secondary-green) !important;
+  font-weight: 500;
+}
+
+/* Encabezado del registro */
+.register-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.logo-container {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+}
+
+.logo-icon {
+  font-size: 36px;
+}
+
+.register-header h1 {
+  color: var(--dark-green);
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.subtitle {
+  color: var(--primary-green);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.location {
+  color: var(--gray-medium);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* Formulario */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  color: var(--dark-green);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.required {
+  color: var(--error-red);
+}
+
+.optional {
+  color: var(--gray-medium);
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.form-input {
+  padding: 14px 16px;
+  border: 2px solid var(--gray-light);
+  border-radius: 8px;
+  font-size: 16px;
+  transition: var(--transition);
+  background: var(--off-white);
+  color: var(--dark-green);
+  /* Mejora para pantallas táctiles */
+  min-height: 48px;
+  touch-action: manipulation;
+}
+
+.form-input::placeholder {
+  color: var(--gray-medium);
+  opacity: 0.7;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--secondary-green);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
+}
+
+.form-input:disabled {
+  background: var(--gray-light);
+  cursor: not-allowed;
+}
+
+/* Mensaje de error */
+.error-message {
+  background: #FFEBEE;
+  color: var(--error-red);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+  border-left: 4px solid var(--error-red);
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* Botón de envío */
+.submit-btn {
+  background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+  color: var(--white);
+  padding: 16px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  /* Mejora para pantallas táctiles */
+  min-height: 52px;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submit-btn:disabled {
+  background: var(--gray-medium);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Pie del formulario */
+.register-footer {
+  margin-top: 20px;
+  text-align: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--gray-light);
+}
+
+.login-link {
+  font-size: 14px;
+  color: var(--gray-medium);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--primary-green);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  margin-left: 4px;
+  transition: var(--transition);
+}
+
+.link-btn:hover {
+  color: var(--dark-green);
+}
+
+/* ========================================
+   MEDIA QUERIES - Responsive Design
+   ======================================== */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .register-card {
+    padding: 28px 24px;
+    max-width: 440px;
+  }
+
+  .logo-container {
+    width: 64px;
+    height: 64px;
+  }
+
+  .logo-icon {
+    font-size: 32px;
+  }
+
+  .register-header h1 {
+    font-size: 26px;
+  }
+
+  .rice-plant-left,
+  .rice-plant-right {
+    font-size: 60px;
+  }
+}
+
+/* Móviles grandes */
+@media (max-width: 480px) {
+  .register-container {
+    padding: 12px;
+    align-items: flex-start;
+    padding-top: 20px;
+  }
+
+  .register-card {
+    padding: 24px 18px;
+    border-radius: 16px;
+    max-height: 88vh;
+  }
+
+  .logo-container {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 10px;
+  }
+
+  .logo-icon {
+    font-size: 28px;
+  }
+
+  .register-header h1 {
+    font-size: 22px;
+    margin-bottom: 2px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+  }
+
+  .location {
+    font-size: 12px;
+  }
+
+  .register-form {
+    gap: 14px;
+  }
+
+  .form-group label {
+    font-size: 13px;
+  }
+
+  .form-input {
+    padding: 12px 14px;
+    font-size: 15px;
+    min-height: 46px;
+  }
+
+  .submit-btn {
+    padding: 14px 20px;
+    font-size: 15px;
+    min-height: 48px;
+  }
+
+  .error-message {
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+
+  .login-link {
+    font-size: 13px;
+  }
+
+  .rice-plant-left,
+  .rice-plant-right {
+    font-size: 40px;
+  }
+
+  .leaf {
+    font-size: 24px;
+  }
+
+  /* Ajustes para tarjeta de éxito en móvil */
+  .success-card {
+    padding: 40px 20px;
+  }
+
+  .success-icon {
+    width: 64px;
+    height: 64px;
+    font-size: 32px;
+  }
+
+  .success-card h2 {
+    font-size: 24px;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 360px) {
+  .register-card {
+    padding: 20px 14px;
+  }
+
+  .register-header h1 {
+    font-size: 20px;
+  }
+
+  .form-input {
+    padding: 10px 12px;
+    font-size: 14px;
+    min-height: 44px;
+  }
+
+  .submit-btn {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
+
+/* Orientación landscape en móvil */
+@media (max-height: 600px) and (orientation: landscape) {
+  .register-container {
+    padding: 12px;
+    min-height: 100vh;
+    align-items: center;
+  }
+
+  .register-card {
+    padding: 20px 24px;
+    max-width: 420px;
+    max-height: 95vh;
+  }
+
+  .logo-container {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 8px;
+  }
+
+  .logo-icon {
+    font-size: 24px;
+  }
+
+  .register-header h1 {
+    font-size: 18px;
+    margin-bottom: 0;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .register-header {
+    margin-bottom: 16px;
+  }
+
+  .register-form {
+    gap: 10px;
+  }
+
+  .form-group label {
+    font-size: 12px;
+  }
+
+  .form-input {
+    padding: 8px 12px;
+    min-height: 40px;
+  }
+
+  .submit-btn {
+    padding: 10px 16px;
+    min-height: 40px;
+    margin-top: 4px;
+  }
+
+  .register-footer {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+}

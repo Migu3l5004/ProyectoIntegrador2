@@ -1,0 +1,354 @@
+
+:root {
+  --primary-green: #2E7D32;
+  --secondary-green: #4CAF50;
+  --light-green: #81C784;
+  --pale-green: #C8E6C9;
+  --dark-green: #1B5E20;
+  --white: #FFFFFF;
+  --off-white: #F5F5F5;
+  --gray-light: #E0E0E0;
+  --gray-medium: #757575;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 6px 25px rgba(0, 0, 0, 0.15);
+  --border-radius: 12px;
+  --transition: all 0.3s ease;
+}
+
+/* Contenedor principal */
+.dashboard-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--pale-green) 0%, var(--off-white) 30%, var(--white) 100%);
+}
+
+/* Header */
+.dashboard-header {
+  background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+  padding: 16px 20px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-section .logo-icon {
+  font-size: 28px;
+}
+
+.logo-section h1 {
+  color: var(--white);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.user-name,
+.user-farm {
+  color: var(--white);
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.logout-btn {
+  background: var(--white);
+  color: var(--primary-green);
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.logout-btn:hover {
+  background: var(--error-red, #D32F2F);
+  color: var(--white);
+}
+
+/* Sección de bienvenida */
+.welcome-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.welcome-section h2 {
+  color: var(--dark-green);
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.welcome-section p {
+  color: var(--gray-medium);
+  font-size: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Grid de tarjetas de plagas */
+.plagas-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+/* Tarjeta de plaga */
+.plaga-card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.plaga-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+}
+
+.plaga-card.selected {
+  box-shadow: 0 0 0 3px var(--secondary-green), var(--shadow-hover);
+}
+
+.plaga-imagen {
+  background: linear-gradient(135deg, var(--pale-green), var(--light-green));
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+}
+
+.plaga-info {
+  padding: 20px;
+}
+
+.plaga-info h3 {
+  color: var(--dark-green);
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.nombre-cientifico {
+  color: var(--gray-medium);
+  font-size: 13px;
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.plaga-descripcion {
+  color: var(--gray-medium);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+/* Alternativa biológica */
+.alternativa-container {
+  background: var(--pale-green);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.alternativa-label {
+  display: block;
+  font-size: 12px;
+  color: var(--gray-medium);
+  margin-bottom: 4px;
+}
+
+.alternativa-badge {
+  display: inline-block;
+  background: var(--secondary-green);
+  color: var(--white);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Detalles adicionales */
+.plaga-detalle {
+  background: var(--off-white);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  animation: fadeIn 0.3s ease;
+}
+
+.plaga-detalle p {
+  color: var(--dark-green);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.click-hint {
+  display: block;
+  text-align: center;
+  color: var(--secondary-green);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Footer */
+.dashboard-footer {
+  background: var(--dark-green);
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.dashboard-footer p {
+  color: var(--light-green);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* ========================================
+   MEDIA QUERIES - Responsive Design
+   ======================================== */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .logo-section h1 {
+    font-size: 20px;
+  }
+
+  .user-section {
+    justify-content: center;
+  }
+
+  .welcome-section h2 {
+    font-size: 20px;
+  }
+
+  .plagas-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Móviles grandes */
+@media (max-width: 480px) {
+  .dashboard-header {
+    padding: 12px 16px;
+  }
+
+  .logo-section .logo-icon {
+    font-size: 24px;
+  }
+
+  .logo-section h1 {
+    font-size: 18px;
+  }
+
+  .user-name,
+  .user-farm {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+
+  .logout-btn {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+
+  .welcome-section {
+    padding: 24px 16px;
+  }
+
+  .welcome-section h2 {
+    font-size: 18px;
+  }
+
+  .welcome-section p {
+    font-size: 14px;
+  }
+
+  .plagas-grid {
+    padding: 0 12px 32px;
+    grid-template-columns: 1fr;
+  }
+
+  .plaga-info {
+    padding: 16px;
+  }
+
+  .plaga-info h3 {
+    font-size: 16px;
+  }
+
+  .plaga-descripcion {
+    font-size: 13px;
+  }
+
+  .alternativa-badge {
+    font-size: 12px;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 360px) {
+  .user-section {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .user-name,
+  .user-farm {
+    width: 100%;
+    text-align: center;
+  }
+
+  .logout-btn {
+    width: 100%;
+  }
+}

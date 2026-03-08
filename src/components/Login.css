@@ -1,0 +1,578 @@
+/* 
+ * Estilos para el componente Login
+ * Diseño ecológico/agrícola con tonos verdes
+ * 100% Responsive - Optimizado para móvil
+ */
+
+/* Variables CSS - Paleta de colores ecológica */
+:root {
+  --primary-green: #2E7D32;
+  --secondary-green: #4CAF50;
+  --light-green: #81C784;
+  --pale-green: #C8E6C9;
+  --dark-green: #1B5E20;
+  --white: #FFFFFF;
+  --off-white: #F5F5F5;
+  --gray-light: #E0E0E0;
+  --gray-medium: #757575;
+  --error-red: #D32F2F;
+  --success-green: #388E3C;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 6px 25px rgba(0, 0, 0, 0.15);
+  --border-radius: 12px;
+  --transition: all 0.3s ease;
+}
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Contenedor principal */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--pale-green) 0%, var(--off-white) 50%, var(--white) 100%);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Elementos decorativos de fondo */
+.login-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rice-plant-left,
+.rice-plant-right {
+  position: absolute;
+  font-size: 80px;
+  opacity: 0.15;
+  animation: sway 3s ease-in-out infinite;
+}
+
+.rice-plant-left {
+  left: -20px;
+  top: 10%;
+  transform: rotate(-15deg);
+}
+
+.rice-plant-right {
+  right: -20px;
+  bottom: 15%;
+  transform: rotate(15deg);
+  animation-delay: -1.5s;
+}
+
+.leaf {
+  position: absolute;
+  font-size: 40px;
+  opacity: 0.1;
+  animation: float 4s ease-in-out infinite;
+}
+
+.leaf-1 {
+  top: 20%;
+  right: 10%;
+  animation-delay: -2s;
+}
+
+.leaf-2 {
+  bottom: 30%;
+  left: 5%;
+}
+
+/* Animaciones */
+@keyframes sway {
+  0%, 100% {
+    transform: rotate(-15deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+/* Tarjeta del formulario */
+.login-card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: 40px;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tarjeta de éxito */
+.success-card {
+  text-align: center;
+  padding: 50px 40px;
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  background: var(--secondary-green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  font-size: 40px;
+  color: var(--white);
+  animation: scaleIn 0.4s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.success-card h2 {
+  color: var(--dark-green);
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.success-card p {
+  color: var(--gray-medium);
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.user-email {
+  font-weight: 600;
+  color: var(--primary-green) !important;
+  padding: 8px 16px;
+  background: var(--pale-green);
+  border-radius: 20px;
+  display: inline-block;
+  margin: 16px 0 24px !important;
+}
+
+/* Encabezado del login */
+.login-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.logo-container {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+}
+
+.logo-icon {
+  font-size: 40px;
+}
+
+.login-header h1 {
+  color: var(--dark-green);
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: var(--primary-green);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.location {
+  color: var(--gray-medium);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* Formulario */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  color: var(--dark-green);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-input {
+  padding: 14px 16px;
+  border: 2px solid var(--gray-light);
+  border-radius: 8px;
+  font-size: 16px;
+  transition: var(--transition);
+  background: var(--off-white);
+  color: var(--dark-green);
+}
+
+.form-input::placeholder {
+  color: var(--gray-medium);
+  opacity: 0.7;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--secondary-green);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
+}
+
+.form-input:disabled {
+  background: var(--gray-light);
+  cursor: not-allowed;
+}
+
+/* Mensaje de error */
+.error-message {
+  background: #FFEBEE;
+  color: var(--error-red);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+  border-left: 4px solid var(--error-red);
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* Botón de envío */
+.submit-btn {
+  background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+  color: var(--white);
+  padding: 16px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submit-btn:disabled {
+  background: var(--gray-medium);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Botón de cerrar sesión */
+.logout-btn {
+  background: var(--error-red);
+  color: var(--white);
+  padding: 14px 32px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.logout-btn:hover {
+  background: #C62828;
+  box-shadow: var(--shadow-hover);
+}
+
+/* Pie del formulario */
+.login-footer {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.demo-hint {
+  font-size: 13px;
+  color: var(--gray-medium);
+  background: var(--pale-green);
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.demo-hint span {
+  color: var(--primary-green);
+  font-weight: 600;
+}
+
+.register-link {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--gray-medium);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--primary-green);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  margin-left: 4px;
+  transition: var(--transition);
+}
+
+.link-btn:hover {
+  color: var(--dark-green);
+}
+
+/* ========================================
+   MEDIA QUERIES - Responsive Design
+   ======================================== */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .login-card {
+    padding: 32px 24px;
+    max-width: 400px;
+  }
+
+  .logo-container {
+    width: 70px;
+    height: 70px;
+  }
+
+  .logo-icon {
+    font-size: 32px;
+  }
+
+  .login-header h1 {
+    font-size: 28px;
+  }
+
+  .rice-plant-left,
+  .rice-plant-right {
+    font-size: 60px;
+  }
+}
+
+/* Móviles grandes */
+@media (max-width: 480px) {
+  .login-container {
+    padding: 16px;
+    align-items: flex-start;
+    padding-top: 40px;
+  }
+
+  .login-card {
+    padding: 28px 20px;
+    border-radius: 16px;
+  }
+
+  .logo-container {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 12px;
+  }
+
+  .logo-icon {
+    font-size: 28px;
+  }
+
+  .login-header h1 {
+    font-size: 24px;
+    margin-bottom: 2px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .location {
+    font-size: 12px;
+  }
+
+  .login-form {
+    gap: 16px;
+  }
+
+  .form-group label {
+    font-size: 13px;
+  }
+
+  .form-input {
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+
+  .submit-btn {
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+
+  .error-message {
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+
+  .demo-hint {
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  .rice-plant-left,
+  .rice-plant-right {
+    font-size: 40px;
+  }
+
+  .leaf {
+    font-size: 24px;
+  }
+
+  /* Ajustes para tarjeta de éxito en móvil */
+  .success-card {
+    padding: 40px 20px;
+  }
+
+  .success-icon {
+    width: 64px;
+    height: 64px;
+    font-size: 32px;
+  }
+
+  .success-card h2 {
+    font-size: 24px;
+  }
+
+  .logout-btn {
+    width: 100%;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 360px) {
+  .login-card {
+    padding: 24px 16px;
+  }
+
+  .login-header h1 {
+    font-size: 22px;
+  }
+
+  .form-input {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .submit-btn {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
+
+/* Orientación landscape en móvil */
+@media (max-height: 500px) and (orientation: landscape) {
+  .login-container {
+    padding: 16px;
+    min-height: 100vh;
+    align-items: center;
+  }
+
+  .login-card {
+    padding: 24px 20px;
+    max-width: 360px;
+  }
+
+  .logo-container {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 12px;
+  }
+
+  .logo-icon {
+    font-size: 24px;
+  }
+
+  .login-header h1 {
+    font-size: 20px;
+  }
+
+  .login-header {
+    margin-bottom: 20px;
+  }
+
+  .login-form {
+    gap: 12px;
+  }
+
+  .form-input {
+    padding: 10px 12px;
+  }
+
+  .submit-btn {
+    padding: 10px 16px;
+  }
+}

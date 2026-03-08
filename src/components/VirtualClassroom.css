@@ -1,0 +1,221 @@
+/* 
+ * Estilos para el componente VirtualClassroom
+ * Página temporal de "Próximamente"
+ */
+
+/* Contenedor principal */
+.virtual-classroom-container {
+  min-height: 100vh;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #C8E6C9 0%, #F5F5F5 50%, #FFFFFF 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Elementos decorativos */
+.classroom-bg-element {
+  position: absolute;
+  font-size: 60px;
+  opacity: 0.1;
+  animation: float 4s ease-in-out infinite;
+}
+
+.bg-leaf-1 {
+  top: 10%;
+  left: 10%;
+  animation-delay: -1s;
+}
+
+.bg-leaf-2 {
+  top: 20%;
+  right: 15%;
+  animation-delay: -2s;
+}
+
+.bg-leaf-3 {
+  bottom: 20%;
+  left: 20%;
+  animation-delay: -3s;
+}
+
+.bg-leaf-4 {
+  bottom: 10%;
+  right: 10%;
+  animation-delay: -0.5s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+}
+
+/* Tarjeta principal */
+.classroom-card {
+  background: #FFFFFF;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  padding: 60px 40px;
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Icono */
+.classroom-icon {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 32px;
+  font-size: 56px;
+  box-shadow: 0 8px 25px rgba(46, 125, 50, 0.3);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Título */
+.classroom-title {
+  color: #1B5E20;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.classroom-subtitle {
+  color: #4CAF50;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+/* Descripción */
+.classroom-description {
+  color: #757575;
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+/* Características upcoming */
+.classroom-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.classroom-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #F5F5F5;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.classroom-feature-icon {
+  font-size: 24px;
+}
+
+.classroom-feature-text {
+  color: #424242;
+  font-size: 15px;
+}
+
+/* Badge de construcción */
+.classroom-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #C8E6C9, #A5D6A7);
+  border-radius: 30px;
+  color: #1B5E20;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.classroom-badge-icon {
+  font-size: 18px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .virtual-classroom-container {
+    padding: 24px 16px;
+  }
+
+  .classroom-card {
+    padding: 40px 24px;
+  }
+
+  .classroom-icon {
+    width: 100px;
+    height: 100px;
+    font-size: 48px;
+  }
+
+  .classroom-title {
+    font-size: 26px;
+  }
+
+  .classroom-subtitle {
+    font-size: 16px;
+  }
+
+  .classroom-description {
+    font-size: 14px;
+  }
+
+  .classroom-feature {
+    padding: 12px;
+  }
+
+  .classroom-feature-text {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,27 @@
+/* 
+ * Estilos para el componente MainLayout
+ * Contenedor principal que combina navegación y contenido
+ */
+
+/* Contenedor principal */
+.main-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #F5F5F5;
+}
+
+/* Contenido principal */
+.main-content {
+  flex: 1;
+  margin-left: 280px;
+  min-height: 100vh;
+  transition: margin-left 0.3s ease;
+}
+
+/* Media Query - Mobile First */
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+    padding-top: 80px; /* Espacio para el botón hamburguesa */
+  }
+}

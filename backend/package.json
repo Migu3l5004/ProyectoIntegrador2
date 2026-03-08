@@ -1,0 +1,25 @@
+{
+  "name": "backend-ecoarroz",
+  "version": "1.0.0",
+  "description": "Backend para Sistema de Gestión Ecológica de Cultivos de Arroz",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "mongodb",
+    "express",
+    "react",
+    "arroz"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "mongoose": "^9.2.4"
+  }
+}
