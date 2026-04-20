@@ -1,16 +1,35 @@
+/**
+ * ============================================================
+ * CONFIGURACIÓN DE BASE DE DATOS - MongoDB con Mongoose
+ * ============================================================
+ * 
+ * Establece y gestiona la conexión a la base de datos MongoDB.
+ * Usa la URI definida en la variable de entorno MONGODB_URI;
+ * si no existe, se conecta a una instancia local por defecto.
+ * 
+ * Base de datos por defecto: gestion_ecologica_arroz
+ * 
+ * Si la conexión falla, el proceso se detiene con exit(1)
+ * para evitar que el servidor arranque sin base de datos.
+ */
+
 const mongoose = require('mongoose');
 require('dotenv').config();
 
 /**
- * Configuración de conexión a MongoDB
- * Se conecta a la base de datos local: gestion_ecologica_arroz
+ * Conecta a MongoDB de forma asíncrona.
+ * Muestra en consola el host y nombre de la base de datos
+ * al conectarse exitosamente, o finaliza el proceso si falla.
+ * 
+ * @async
+ * @returns {Promise<void>}
  */
 const connectDB = async () => {
   try {
-    // Cadena de conexión a MongoDB (usa variable de entorno o valor por defecto)
+    // URI de conexión: variable de entorno o MongoDB local por defecto
     const mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/gestion_ecologica_arroz';
     
-    // Conectar a MongoDB
+    // Establecer conexión con Mongoose (sin opciones deprecadas necesarias en Mongoose 9+)
     const conn = await mongoose.connect(mongoURI);
     
     console.log(`✅ MongoDB Conectado: ${conn.connection.host}`);
@@ -18,7 +37,7 @@ const connectDB = async () => {
     
   } catch (error) {
     console.error(`❌ Error de conexión a MongoDB: ${error.message}`);
-    // Salir del proceso si hay error de conexión
+    // Terminar el proceso: el servidor no debe funcionar sin base de datos
     process.exit(1);
   }
 };

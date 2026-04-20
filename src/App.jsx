@@ -1,73 +1,115 @@
+/**
+ * ============================================================
+ * COMPONENTE PRINCIPAL - App.jsx
+ * ============================================================
+ * 
+ * Componente raíz de la aplicación EcoArroz (frontend React).
+ * 
+ * Funciona como un "router manual" basado en estado, controlando
+ * qué vista se muestra al usuario según su estado de autenticación:
+ * 
+ *  - Sin autenticar: Login o Register
+ *  - Autenticado:    Dashboard (Catálogo MIP) o VirtualClassroom (Aula Virtual)
+ *                    envueltos en MainLayout (con navegación lateral)
+ * 
+ * Gestiona el estado global de:
+ *  - vistaActual  → Vista/pantalla visible ('login' | 'register' | 'dashboard' | 'classroom')
+ *  - userData     → Datos del usuario autenticado (null si no ha iniciado sesión)
+ *  - isNavOpen    → Estado del menú hamburguesa para diseño responsive
+ */
+
 import { useState } from 'react';
 import Login from './components/Login';
 import Register from './components/Register';
 import Dashboard from './components/Dashboard';
 import MainLayout from './components/MainLayout';
 import VirtualClassroom from './components/VirtualClassroom';
+import Perfil from './components/Perfil';
+import Configuracion from './components/Configuracion';
 
-/**
- * Componente principal App
- * Maneja la navegación entre Login, Register y las vistas del dashboard
- */
 function App() {
-  // Estados para navegación
-  // 'login' = mostrar Login
-  // 'register' = mostrar Register
-  // 'dashboard' = mostrar Catálogo MIP
-  // 'classroom' = mostrar Aula Virtual
+  // ─── Estado de la aplicación ─────────────────────────────
+  
+  // Vista actual que se renderiza (controla la navegación)
   const [vistaActual, setVistaActual] = useState('login');
   
-  // Datos del usuario logueado
+  // Datos del usuario autenticado (id, nombreCompleto, nombreFinca, correo)
   const [userData, setUserData] = useState(null);
 
-  // Estado para el menú de navegación móvil
+  // Controla si el menú lateral está abierto (responsive mobile)
   const [isNavOpen, setIsNavOpen] = useState(false);
 
-  // Funciones de navegación
+  // ─── Handlers de navegación ──────────────────────────────
+
+  /** Navega a la vista de registro */
   const handleSwitchToRegister = () => {
     setVistaActual('register');
   };
 
+  /** Navega a la vista de login */
   const handleSwitchToLogin = () => {
     setVistaActual('login');
   };
 
-  // Manejar login exitoso
+  /**
+   * Se ejecuta cuando el login es exitoso.
+   * Almacena los datos del usuario y redirige al dashboard.
+   * @param {Object} data - Datos del usuario devueltos por la API
+   */
   const handleLoginExito = (data) => {
     setUserData(data);
     setVistaActual('dashboard');
   };
 
-  // Manejar cierre de sesión
+  /**
+   * Cierra la sesión del usuario actual.
+   * Limpia los datos de usuario y regresa al login.
+   */
   const handleLogout = () => {
     setUserData(null);
     setVistaActual('login');
     setIsNavOpen(false);
   };
 
-  // Manejar navegación entre vistas
+  /**
+   * Navega entre las vistas del dashboard (Catálogo MIP, Aula Virtual, etc.)
+   * @param {string} view - Nombre de la vista destino
+   */
   const handleNavigate = (view) => {
     setVistaActual(view);
   };
 
-  // Toggle menú móvil
+  /** Alterna el estado del menú lateral (abrir/cerrar) */
   const handleToggleNav = () => {
     setIsNavOpen(!isNavOpen);
   };
 
-  // Renderizar vista autenticada (con menú de navegación)
+  // ─── Handler para actualizar datos del usuario ─────────────
+  const handleUpdateUser = (updatedData) => {
+    setUserData(updatedData);
+  };
+
+  // ─── Render de vistas autenticadas ───────────────────────
+  // Determina qué componente interno mostrar dentro del MainLayout
   const renderAuthenticatedView = () => {
     switch (vistaActual) {
       case 'dashboard':
-        return <Dashboard userData={userData} onLogout={handleLogout} />;
+        return <Dashboard userData={userData} />;
       case 'classroom':
         return <VirtualClassroom userData={userData} />;
+      case 'perfil':
+        return <Perfil userData={userData} onUpdateUser={handleUpdateUser} />;
+      case 'configuracion':
+        return <Configuracion userData={userData} onLogout={handleLogout} />;
       default:
-        return <Dashboard userData={userData} onLogout={handleLogout} />;
+        return <Dashboard userData={userData} />;
     }
   };
 
-  // Renderizar según la vista actual
+  // ─── Render principal ────────────────────────────────────
+  // Se muestran condicionalmente las vistas según vistaActual:
+  //  - Login y Register son vistas independientes (sin navegación lateral)
+  //  - Dashboard, Classroom, Perfil y Configuracion se envuelven dentro de MainLayout
   return (
     <>
       {vistaActual === 'login' && (
@@ -81,7 +123,7 @@ function App() {
         <Register onSwitchToLogin={handleSwitchToLogin} />
       )}
       
-      {(vistaActual === 'dashboard' || vistaActual === 'classroom') && (
+      {['dashboard', 'classroom', 'perfil', 'configuracion'].includes(vistaActual) && (
         <MainLayout
           currentView={vistaActual}
           onNavigate={handleNavigate}

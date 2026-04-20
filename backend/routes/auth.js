@@ -1,22 +1,37 @@
+/**
+ * ============================================================
+ * RUTAS DE AUTENTICACIÓN - /api
+ * ============================================================
+ * 
+ * Define los endpoints REST para el registro e inicio de sesión
+ * de los usuarios (agricultores) en el sistema EcoArroz.
+ * 
+ * Endpoints:
+ *  POST /api/registro          → Crea una nueva cuenta de usuario
+ *  POST /api/login             → Autentica un usuario existente
+ *  PUT  /api/auth/cambiar-password → Cambia la contraseña del usuario
+ * 
+ * Todas las respuestas siguen el formato estándar:
+ *  { success: boolean, message: string, data?: object }
+ * 
+ * Nota: actualmente no se implementa JWT ni manejo de sesiones;
+ * el frontend almacena los datos del usuario en estado local.
+ */
+
 const express = require('express');
 const router = express.Router();
 const Usuario = require('../models/Usuario');
 
-/**
- * Rutas de autenticación
- * Prefijo: /api
- */
-
-// ===============================
+// ─────────────────────────────────────────────────────────────
 // POST /api/registro
-// Registrar un nuevo usuario
-// ===============================
+// Registra un nuevo usuario en la base de datos
+// ─────────────────────────────────────────────────────────────
 router.post('/registro', async (req, res) => {
   try {
-    // Extraer datos del body
+    // 1. Extraer los datos enviados desde el formulario de registro
     const { nombreCompleto, nombreFinca, correo, password } = req.body;
 
-    // Validar que se recibieron todos los datos requeridos
+    // 2. Validar que los campos obligatorios estén presentes
     if (!nombreCompleto || !correo || !password) {
       return res.status(400).json({
         success: false,
@@ -24,7 +39,8 @@ router.post('/registro', async (req, res) => {
       });
     }
 
-    // Verificar si el correo ya existe en la base de datos
+    // 3. Verificar que el correo no esté ya registrado
+    //    (búsqueda case-insensitive convirtiendo a minúsculas)
     const usuarioExistente = await Usuario.findOne({ correo: correo.toLowerCase() });
     if (usuarioExistente) {
       return res.status(400).json({
@@ -33,7 +49,8 @@ router.post('/registro', async (req, res) => {
       });
     }
 
-    // Crear el nuevo usuario
+    // 4. Crear la instancia del nuevo usuario
+    //    (la contraseña se encriptará automáticamente en el middleware pre-save)
     const nuevoUsuario = new Usuario({
       nombreCompleto,
       nombreFinca: nombreFinca || null,
@@ -41,10 +58,11 @@ router.post('/registro', async (req, res) => {
       password
     });
 
-    // Guardar en MongoDB (la contraseña se encripta automáticamente)
+    // 5. Persistir el usuario en MongoDB
     await nuevoUsuario.save();
 
-    // Responder al cliente (sin incluir la contraseña)
+    // 6. Responder con los datos públicos del usuario creado
+    //    (nunca incluir la contraseña en la respuesta)
     res.status(201).json({
       success: true,
       message: 'Usuario registrado exitosamente',
@@ -59,7 +77,7 @@ router.post('/registro', async (req, res) => {
   } catch (error) {
     console.error('Error en registro:', error);
     
-    // Manejar errores de validación de Mongoose
+    // Capturar errores de validación de Mongoose y devolver mensajes legibles
     if (error.name === 'ValidationError') {
       const mensajes = Object.values(error.errors).map(err => err.message);
       return res.status(400).json({
@@ -68,6 +86,7 @@ router.post('/registro', async (req, res) => {
       });
     }
 
+    // Error genérico del servidor (500)
     res.status(500).json({
       success: false,
       message: 'Error al registrar el usuario'
@@ -75,16 +94,16 @@ router.post('/registro', async (req, res) => {
   }
 });
 
-// ===============================
+// ─────────────────────────────────────────────────────────────
 // POST /api/login
-// Iniciar sesión
-// ===============================
+// Autentica un usuario comparando correo y contraseña
+// ─────────────────────────────────────────────────────────────
 router.post('/login', async (req, res) => {
   try {
-    // Extraer datos del body
+    // 1. Extraer credenciales del cuerpo de la petición
     const { correo, password } = req.body;
 
-    // Validar que se recibieron los datos
+    // 2. Validar que se proporcionaron ambos campos
     if (!correo || !password) {
       return res.status(400).json({
         success: false,
@@ -92,16 +111,17 @@ router.post('/login', async (req, res) => {
       });
     }
 
-    // Buscar al usuario por correo
+    // 3. Buscar al usuario por correo (en minúsculas para consistencia)
     const usuario = await Usuario.findOne({ correo: correo.toLowerCase() });
     if (!usuario) {
+      // Mensaje genérico para no revelar si el correo existe o no
       return res.status(401).json({
         success: false,
         message: 'Credenciales incorrectas'
       });
     }
 
-    // Comparar la contraseña ingresada con la encriptada
+    // 4. Comparar la contraseña ingresada contra el hash almacenado (bcrypt)
     const esPasswordValido = await usuario.compararPassword(password);
     if (!esPasswordValido) {
       return res.status(401).json({
@@ -110,7 +130,7 @@ router.post('/login', async (req, res) => {
       });
     }
 
-    // Respuesta exitosa
+    // 5. Autenticación exitosa → devolver datos públicos del usuario
     res.json({
       success: true,
       message: 'Inicio de sesión exitoso',
@@ -131,5 +151,83 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// Exportar el router
+// ─────────────────────────────────────────────────────────────
+// PUT /api/auth/cambiar-password
+// Cambia la contraseña del usuario autenticado
+// ─────────────────────────────────────────────────────────────
+router.put('/cambiar-password', async (req, res) => {
+  try {
+    // 1. Extraer datos del cuerpo de la petición
+    const { usuarioId, passwordActual, nuevaPassword } = req.body;
+
+    // 2. Validar que todos los campos estén presentes
+    if (!usuarioId || !passwordActual || !nuevaPassword) {
+      return res.status(400).json({
+        success: false,
+        message: 'Por favor completa todos los campos'
+      });
+    }
+
+    // 3. Validar longitud de la nueva contraseña
+    if (nuevaPassword.length < 6) {
+      return res.status(400).json({
+        success: false,
+        message: 'La nueva contraseña debe tener al menos 6 caracteres'
+      });
+    }
+
+    // 4. Buscar al usuario por ID
+    const usuario = await Usuario.findById(usuarioId);
+    if (!usuario) {
+      return res.status(404).json({
+        success: false,
+        message: 'Usuario no encontrado'
+      });
+    }
+
+    // 5. Verificar que la contraseña actual sea correcta
+    const esPasswordValido = await usuario.compararPassword(passwordActual);
+    if (!esPasswordValido) {
+      return res.status(401).json({
+        success: false,
+        message: 'La contraseña actual es incorrecta'
+      });
+    }
+
+    // 6. Verificar que la nueva contraseña sea diferente
+    const esMismaPassword = await usuario.compararPassword(nuevaPassword);
+    if (esMismaPassword) {
+      return res.status(400).json({
+        success: false,
+        message: 'La nueva contraseña debe ser diferente a la actual'
+      });
+    }
+
+    // 7. Actualizar la contraseña (el middleware pre-save la encriptará automáticamente)
+    usuario.password = nuevaPassword;
+    await usuario.save();
+
+    // 8. Responder con éxito
+    res.json({
+      success: true,
+      message: 'Contraseña actualizada correctamente'
+    });
+
+  } catch (error) {
+    console.error('Error al cambiar contraseña:', error);
+    
+    if (error.name === 'CastError') {
+      return res.status(400).json({
+        success: false,
+        message: 'ID de usuario inválido'
+      });
+    }
+
+    res.status(500).json({
+      success: false,
+      message: 'Error al cambiar la contraseña'
+    });
+  }
+});
+
 module.exports = router;

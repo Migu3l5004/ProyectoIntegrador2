@@ -1,80 +1,283 @@
 /* 
  * Estilos para el componente VirtualClassroom
- * Página temporal de "Próximamente"
+ * Aula Virtual con videos educativos embebidos
  */
+
+/* Variables CSS */
+:root {
+  --vc-primary: #2E7D32;
+  --vc-secondary: #4CAF50;
+  --vc-light: #81C784;
+  --vc-pale: #C8E6C9;
+  --vc-dark: #1B5E20;
+  --vc-white: #FFFFFF;
+  --vc-off-white: #F5F5F5;
+  --vc-gray-light: #E0E0E0;
+  --vc-gray-medium: #757575;
+  --vc-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --vc-shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.15);
+  --vc-radius: 12px;
+  --vc-transition: all 0.3s ease;
+}
 
 /* Contenedor principal */
 .virtual-classroom-container {
   min-height: 100vh;
-  padding: 40px 24px;
+  background: linear-gradient(180deg, var(--vc-pale) 0%, var(--vc-off-white) 30%, var(--vc-white) 100%);
+  padding-bottom: 40px;
+}
+
+/* Header del Aula Virtual */
+.classroom-header {
+  background: linear-gradient(135deg, var(--vc-primary), var(--vc-secondary));
+  padding: 24px 20px;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #C8E6C9 0%, #F5F5F5 50%, #FFFFFF 100%);
+  flex-wrap: wrap;
+  gap: 16px;
+  box-shadow: var(--vc-shadow);
+}
+
+.header-info h1 {
+  color: var(--vc-white);
+  font-size: 24px;
+  margin: 0 0 4px 0;
+}
+
+.header-info p {
+  color: var(--vc-pale);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Barra de búsqueda */
+.search-container {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  padding: 8px 16px;
+  gap: 10px;
+  flex: 1;
+  max-width: 400px;
+}
+
+.search-icon {
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+.search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--vc-white);
+  font-size: 14px;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Contador de videos */
+.videos-count {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+.videos-count span {
+  color: var(--vc-gray-medium);
+  font-size: 14px;
+}
+
+/* Grid de videos */
+.videos-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* Tarjeta de video */
+.video-card {
+  background: var(--vc-white);
+  border-radius: var(--vc-radius);
+  box-shadow: var(--vc-shadow);
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--vc-transition);
+}
+
+.video-card:hover {
+  box-shadow: var(--vc-shadow-hover);
+  transform: translateY(-4px);
+}
+
+.video-card:hover .play-button {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: var(--vc-primary);
+}
+
+.video-thumbnail {
   position: relative;
+  height: 160px;
   overflow: hidden;
 }
 
-/* Elementos decorativos */
-.classroom-bg-element {
-  position: absolute;
-  font-size: 60px;
-  opacity: 0.1;
-  animation: float 4s ease-in-out infinite;
-}
-
-.bg-leaf-1 {
-  top: 10%;
-  left: 10%;
-  animation-delay: -1s;
-}
-
-.bg-leaf-2 {
-  top: 20%;
-  right: 15%;
-  animation-delay: -2s;
-}
-
-.bg-leaf-3 {
-  bottom: 20%;
-  left: 20%;
-  animation-delay: -3s;
-}
-
-.bg-leaf-4 {
-  bottom: 10%;
-  right: 10%;
-  animation-delay: -0.5s;
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-15px) rotate(5deg);
-  }
-}
-
-/* Tarjeta principal */
-.classroom-card {
-  background: #FFFFFF;
-  border-radius: 20px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-  padding: 60px 40px;
-  text-align: center;
-  max-width: 500px;
+.video-thumbnail img {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-thumbnail-fallback {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--vc-pale), var(--vc-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+}
+
+.video-duration {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.8);
+  color: var(--vc-white);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vc-white);
+  font-size: 24px;
+  transition: var(--vc-transition);
+}
+
+.video-info {
+  padding: 16px;
+}
+
+.video-category {
+  display: inline-block;
+  background: var(--vc-pale);
+  color: var(--vc-primary);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.video-info h3 {
+  color: var(--vc-dark);
+  font-size: 16px;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+}
+
+.video-info p {
+  color: var(--vc-gray-medium);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Sin resultados */
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.no-results-icon {
+  font-size: 64px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.no-results p {
+  color: var(--vc-gray-medium);
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.btn-clear-search {
+  background: var(--vc-secondary);
+  color: var(--vc-white);
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--vc-transition);
+}
+
+.btn-clear-search:hover {
+  background: var(--vc-primary);
+}
+
+/* Modal de Video */
+.video-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.video-modal-content {
+  background: var(--vc-white);
+  border-radius: 16px;
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: hidden;
   position: relative;
-  z-index: 1;
-  animation: slideUp 0.6s ease-out;
+  animation: slideUp 0.3s ease;
 }
 
 @keyframes slideUp {
   from {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -82,140 +285,186 @@
   }
 }
 
-/* Icono */
-.classroom-icon {
-  width: 120px;
-  height: 120px;
-  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+.video-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--vc-white);
+  border: none;
   border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 32px;
-  font-size: 56px;
-  box-shadow: 0 8px 25px rgba(46, 125, 50, 0.3);
-  animation: pulse 2s ease-in-out infinite;
+  z-index: 10;
+  transition: var(--vc-transition);
 }
 
-@keyframes pulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
+.video-modal-close:hover {
+  background: rgba(0, 0, 0, 0.9);
 }
 
-/* Título */
-.classroom-title {
-  color: #1B5E20;
-  font-size: 32px;
-  font-weight: 700;
-  margin-bottom: 16px;
+.video-embed-container {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 aspect ratio */
+  background: #000;
 }
 
-.classroom-subtitle {
-  color: #4CAF50;
-  font-size: 18px;
-  font-weight: 600;
-  margin-bottom: 24px;
+.video-embed-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
 }
 
-/* Descripción */
-.classroom-description {
-  color: #757575;
-  font-size: 16px;
-  line-height: 1.7;
-  margin-bottom: 32px;
+.video-modal-info {
+  padding: 24px;
 }
 
-/* Características upcoming */
-.classroom-features {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-bottom: 40px;
+.video-modal-info .video-category {
+  margin-bottom: 8px;
 }
 
-.classroom-feature {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px;
-  background: #F5F5F5;
-  border-radius: 12px;
-  text-align: left;
+.video-modal-info h2 {
+  color: var(--vc-dark);
+  font-size: 20px;
+  margin: 0 0 12px 0;
 }
 
-.classroom-feature-icon {
-  font-size: 24px;
-}
-
-.classroom-feature-text {
-  color: #424242;
-  font-size: 15px;
-}
-
-/* Badge de construcción */
-.classroom-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  background: linear-gradient(135deg, #C8E6C9, #A5D6A7);
-  border-radius: 30px;
-  color: #1B5E20;
+.video-modal-info p {
+  color: var(--vc-gray-medium);
   font-size: 14px;
-  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 16px 0;
 }
 
-.classroom-badge-icon {
-  font-size: 18px;
-  animation: spin 2s linear infinite;
+.video-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
+.video-meta span {
+  color: var(--vc-gray-medium);
+  font-size: 13px;
+}
+
+/* Footer */
+.classroom-footer {
+  background: var(--vc-dark);
+  padding: 24px 20px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.classroom-footer p {
+  color: var(--vc-light);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* ========================================
+   MEDIA QUERIES - Responsive Design
+   ======================================== */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .classroom-header {
+    flex-direction: column;
+    text-align: center;
   }
-  to {
-    transform: rotate(360deg);
+
+  .search-container {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .header-info h1 {
+    font-size: 22px;
+  }
+
+  .videos-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+  }
+
+  .video-modal-content {
+    max-height: 95vh;
+  }
+
+  .video-embed-container {
+    padding-top: 60%;
   }
 }
 
-/* Responsive */
+/* Móviles grandes */
 @media (max-width: 480px) {
-  .virtual-classroom-container {
-    padding: 24px 16px;
+  .classroom-header {
+    padding: 16px;
   }
 
-  .classroom-card {
-    padding: 40px 24px;
+  .header-info h1 {
+    font-size: 20px;
   }
 
-  .classroom-icon {
-    width: 100px;
-    height: 100px;
-    font-size: 48px;
+  .search-container {
+    padding: 6px 12px;
   }
 
-  .classroom-title {
-    font-size: 26px;
+  .videos-grid {
+    padding: 0 12px;
+    grid-template-columns: 1fr;
   }
 
-  .classroom-subtitle {
-    font-size: 16px;
+  .video-thumbnail {
+    height: 180px;
   }
 
-  .classroom-description {
-    font-size: 14px;
+  .video-info {
+    padding: 14px;
   }
 
-  .classroom-feature {
-    padding: 12px;
+  .video-info h3 {
+    font-size: 15px;
   }
 
-  .classroom-feature-text {
-    font-size: 14px;
+  .video-modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .video-modal-content {
+    border-radius: 16px 16px 0 0;
+    max-height: 85vh;
+  }
+
+  .video-embed-container {
+    padding-top: 65%;
+  }
+
+  .video-modal-info {
+    padding: 16px;
+  }
+
+  .video-modal-info h2 {
+    font-size: 18px;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 360px) {
+  .header-info h1 {
+    font-size: 18px;
+  }
+
+  .video-thumbnail {
+    height: 160px;
   }
 }

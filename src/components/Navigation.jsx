@@ -14,6 +14,8 @@ function Navigation({
   isOpen,
   onToggle
 }) {
+  // Estado para el menú de usuario (dropdown)
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   
   /**
    * Maneja el clic en un elemento del menú
@@ -31,7 +33,40 @@ function Navigation({
    * Maneja el cierre de sesión
    */
   const handleLogout = () => {
+    setIsUserMenuOpen(false);
     onLogout();
+    // Cerrar menú en móvil
+    if (window.innerWidth <= 768) {
+      onToggle();
+    }
+  };
+
+  /**
+   * Alterna el menú de usuario
+   */
+  const toggleUserMenu = () => {
+    setIsUserMenuOpen(!isUserMenuOpen);
+  };
+
+  /**
+   * Maneja clic en opciones del menú de usuario
+   * @param {string} option - Opción seleccionada
+   */
+  const handleUserMenuClick = (option) => {
+    setIsUserMenuOpen(false);
+    switch (option) {
+      case 'perfil':
+        onNavigate('perfil');
+        break;
+      case 'configuracion':
+        onNavigate('configuracion');
+        break;
+      case 'cerrar':
+        handleLogout();
+        break;
+      default:
+        break;
+    }
     // Cerrar menú en móvil
     if (window.innerWidth <= 768) {
       onToggle();
@@ -91,27 +126,53 @@ function Navigation({
 
         {/* Footer con usuario y cerrar sesión */}
         <div className="nav-footer">
-          <div className="nav-user">
-            <div className="nav-user-avatar">👤</div>
-            <div className="nav-user-info">
-              <div className="nav-user-name">
-                {userData?.nombreCompleto || 'Usuario'}
-              </div>
-              {userData?.nombreFinca && (
-                <div className="nav-user-farm">
-                  🏡 {userData.nombreFinca}
+          {/* Menú de usuario con dropdown */}
+          <div className="nav-user-menu-container">
+            <button 
+              className="nav-user-button"
+              onClick={toggleUserMenu}
+              aria-expanded={isUserMenuOpen}
+            >
+              <div className="nav-user-avatar">👤</div>
+              <div className="nav-user-info">
+                <div className="nav-user-name">
+                  {userData?.nombreCompleto || 'Usuario'}
                 </div>
-              )}
+                {userData?.nombreFinca && (
+                  <div className="nav-user-farm">
+                    🏡 {userData.nombreFinca}
+                  </div>
+                )}
+              </div>
+              <span className={`nav-user-arrow ${isUserMenuOpen ? 'open' : ''}`}>▼</span>
+            </button>
+            
+            {/* Dropdown del menú de usuario */}
+            <div className={`nav-user-dropdown ${isUserMenuOpen ? 'open' : ''}`}>
+              <button 
+                className="dropdown-item"
+                onClick={() => handleUserMenuClick('perfil')}
+              >
+                <span className="dropdown-icon">👤</span>
+                <span>Perfil del usuario</span>
+              </button>
+              <button 
+                className="dropdown-item"
+                onClick={() => handleUserMenuClick('configuracion')}
+              >
+                <span className="dropdown-icon">⚙️</span>
+                <span>Configuración</span>
+              </button>
+              <div className="dropdown-divider"></div>
+              <button 
+                className="dropdown-item dropdown-item-danger"
+                onClick={() => handleUserMenuClick('cerrar')}
+              >
+                <span className="dropdown-icon">🚪</span>
+                <span>Cerrar sesión</span>
+              </button>
             </div>
           </div>
-
-          <button 
-            className="nav-logout"
-            onClick={handleLogout}
-          >
-            <span>🚪</span>
-            <span>Cerrar Sesión</span>
-          </button>
         </div>
       </nav>
     </>

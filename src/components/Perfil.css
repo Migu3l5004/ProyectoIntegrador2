@@ -1,0 +1,368 @@
+/* 
+ * Estilos para el componente Perfil
+ * Gestión de perfil de usuario con subida de documentos
+ */
+
+/* Variables CSS */
+:root {
+  --perfil-primary: #2E7D32;
+  --perfil-secondary: #4CAF50;
+  --perfil-light: #81C784;
+  --perfil-pale: #C8E6C9;
+  --perfil-dark: #1B5E20;
+  --perfil-white: #FFFFFF;
+  --perfil-off-white: #F5F5F5;
+  --perfil-gray-light: #E0E0E0;
+  --perfil-gray-medium: #757575;
+  --perfil-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --perfil-shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.15);
+  --perfil-radius: 12px;
+  --perfil-transition: all 0.3s ease;
+}
+
+/* Contenedor principal */
+.perfil-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--perfil-pale) 0%, var(--perfil-off-white) 30%, var(--perfil-white) 100%);
+  padding-bottom: 40px;
+}
+
+/* Header */
+.perfil-header {
+  background: linear-gradient(135deg, var(--perfil-primary), var(--perfil-secondary));
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: var(--perfil-shadow);
+}
+
+.perfil-header h1 {
+  color: var(--perfil-white);
+  font-size: 24px;
+  margin: 0 0 8px 0;
+}
+
+.perfil-header p {
+  color: var(--perfil-pale);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Notificación */
+.notificacion {
+  max-width: 600px;
+  margin: 16px auto;
+  padding: 12px 20px;
+  border-radius: var(--perfil-radius);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notificacion-success {
+  background: #E8F5E9;
+  color: #2E7D32;
+  border: 1px solid #A5D6A7;
+}
+
+.notificacion-error {
+  background: #FFEBEE;
+  color: #C62828;
+  border: 1px solid #EF9A9A;
+}
+
+.notificacion-info {
+  background: #E3F2FD;
+  color: #1565C0;
+  border: 1px solid #90CAF9;
+}
+
+/* Contenido principal */
+.perfil-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+/* Sección */
+.perfil-section {
+  background: var(--perfil-white);
+  border-radius: var(--perfil-radius);
+  box-shadow: var(--perfil-shadow);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.perfil-section h2 {
+  color: var(--perfil-dark);
+  font-size: 18px;
+  margin: 0 0 16px 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--perfil-pale);
+}
+
+.section-description {
+  color: var(--perfil-gray-medium);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Grid de formulario */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group-full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  color: var(--perfil-dark);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  padding: 12px 16px;
+  border: 2px solid var(--perfil-gray-light);
+  border-radius: 8px;
+  font-size: 14px;
+  transition: var(--perfil-transition);
+  background: var(--perfil-white);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--perfil-secondary);
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+.form-group input::placeholder {
+  color: var(--perfil-gray-medium);
+}
+
+/* Grid de documentos */
+.documentos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.documento-card {
+  background: var(--perfil-off-white);
+  border: 2px dashed var(--perfil-gray-light);
+  border-radius: var(--perfil-radius);
+  padding: 20px;
+  text-align: center;
+  transition: var(--perfil-transition);
+}
+
+.documento-card:hover {
+  border-color: var(--perfil-secondary);
+}
+
+.documento-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.documento-card h3 {
+  color: var(--perfil-dark);
+  font-size: 14px;
+  margin: 0 0 16px 0;
+}
+
+/* Documento subido */
+.documento-uploaded {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.file-name {
+  background: var(--perfil-white);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--perfil-gray-medium);
+  word-break: break-all;
+  border: 1px solid var(--perfil-gray-light);
+}
+
+.documento-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.btn-ver,
+.btn-eliminar {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--perfil-transition);
+}
+
+.btn-ver {
+  background: var(--perfil-secondary);
+  color: var(--perfil-white);
+}
+
+.btn-ver:hover {
+  background: var(--perfil-primary);
+}
+
+.btn-eliminar {
+  background: #FFEBEE;
+  color: #C62828;
+}
+
+.btn-eliminar:hover {
+  background: #FFCDD2;
+}
+
+/* Upload */
+.documento-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  background: var(--perfil-white);
+  border: 2px dashed var(--perfil-secondary);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--perfil-transition);
+  width: 100%;
+}
+
+.upload-label:hover {
+  background: var(--perfil-pale);
+  border-style: solid;
+}
+
+.upload-label input[type="file"] {
+  display: none;
+}
+
+.upload-icon {
+  font-size: 28px;
+}
+
+.upload-label span:last-child {
+  color: var(--perfil-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.upload-hint {
+  color: var(--perfil-gray-medium);
+  font-size: 11px;
+  margin: 0;
+}
+
+/* Botón guardar */
+.perfil-actions {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.btn-guardar {
+  background: linear-gradient(135deg, var(--perfil-secondary), var(--perfil-primary));
+  color: var(--perfil-white);
+  padding: 14px 40px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--perfil-transition);
+  box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+}
+
+.btn-guardar:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+}
+
+.btn-guardar:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   MEDIA QUERIES - Responsive Design
+   ======================================== */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .documentos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Móviles */
+@media (max-width: 480px) {
+  .perfil-header {
+    padding: 20px 16px;
+  }
+
+  .perfil-header h1 {
+    font-size: 20px;
+  }
+
+  .perfil-content {
+    padding: 16px 12px;
+  }
+
+  .perfil-section {
+    padding: 16px;
+  }
+
+  .perfil-section h2 {
+    font-size: 16px;
+  }
+
+  .form-group input {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .btn-guardar {
+    width: 100%;
+    padding: 14px;
+  }
+}
