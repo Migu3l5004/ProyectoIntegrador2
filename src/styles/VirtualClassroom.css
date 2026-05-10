@@ -1,52 +1,35 @@
 /* 
  * Estilos para el componente VirtualClassroom
- * Aula Virtual con videos educativos embebidos
+ * Rediseño Premium/Moderno - Minimalismo Dark Mode
  */
-
-/* Variables CSS */
-:root {
-  --vc-primary: #2E7D32;
-  --vc-secondary: #4CAF50;
-  --vc-light: #81C784;
-  --vc-pale: #C8E6C9;
-  --vc-dark: #1B5E20;
-  --vc-white: #FFFFFF;
-  --vc-off-white: #F5F5F5;
-  --vc-gray-light: #E0E0E0;
-  --vc-gray-medium: #757575;
-  --vc-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  --vc-shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.15);
-  --vc-radius: 12px;
-  --vc-transition: all 0.3s ease;
-}
 
 /* Contenedor principal */
 .virtual-classroom-container {
   min-height: 100vh;
-  background: linear-gradient(180deg, var(--vc-pale) 0%, var(--vc-off-white) 30%, var(--vc-white) 100%);
+  background: var(--bg-main);
   padding-bottom: 40px;
 }
 
 /* Header del Aula Virtual */
 .classroom-header {
-  background: linear-gradient(135deg, var(--vc-primary), var(--vc-secondary));
+  background: var(--bg-surface);
   padding: 24px 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 16px;
-  box-shadow: var(--vc-shadow);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .header-info h1 {
-  color: var(--vc-white);
+  color: var(--text-primary);
   font-size: 24px;
   margin: 0 0 4px 0;
 }
 
 .header-info p {
-  color: var(--vc-pale);
+  color: var(--text-secondary);
   font-size: 14px;
   margin: 0;
 }
@@ -55,30 +38,36 @@
 .search-container {
   display: flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--bg-main);
   border-radius: 30px;
   padding: 8px 16px;
   gap: 10px;
   flex: 1;
   max-width: 400px;
+  border: 1px solid var(--border-color);
+  transition: var(--transition-normal);
+}
+
+.search-container:focus-within {
+  border-color: var(--color-accent);
 }
 
 .search-icon {
   font-size: 18px;
-  opacity: 0.8;
+  color: var(--text-secondary);
 }
 
 .search-input {
   flex: 1;
   background: transparent;
   border: none;
-  color: var(--vc-white);
+  color: var(--text-primary);
   font-size: 14px;
   outline: none;
 }
 
 .search-input::placeholder {
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-muted);
 }
 
 /* Contador de videos */
@@ -89,7 +78,7 @@
 }
 
 .videos-count span {
-  color: var(--vc-gray-medium);
+  color: var(--text-secondary);
   font-size: 14px;
 }
 
@@ -105,22 +94,24 @@
 
 /* Tarjeta de video */
 .video-card {
-  background: var(--vc-white);
-  border-radius: var(--vc-radius);
-  box-shadow: var(--vc-shadow);
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
   overflow: hidden;
   cursor: pointer;
-  transition: var(--vc-transition);
+  transition: var(--transition-normal);
 }
 
 .video-card:hover {
-  box-shadow: var(--vc-shadow-hover);
+  border-color: var(--color-accent);
   transform: translateY(-4px);
+  box-shadow: var(--shadow-accent);
 }
 
 .video-card:hover .play-button {
   transform: translate(-50%, -50%) scale(1.1);
-  background: var(--vc-primary);
+  background: var(--color-accent);
+  color: #000000;
 }
 
 .video-thumbnail {
@@ -138,11 +129,12 @@
 .video-thumbnail-fallback {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, var(--vc-pale), var(--vc-light));
+  background: var(--color-accent-light);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 64px;
+  color: var(--color-accent);
 }
 
 .video-duration {
@@ -150,7 +142,7 @@
   bottom: 8px;
   right: 8px;
   background: rgba(0, 0, 0, 0.8);
-  color: var(--vc-white);
+  color: var(--text-primary);
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 12px;
@@ -169,9 +161,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--vc-white);
+  color: var(--text-primary);
   font-size: 24px;
-  transition: var(--vc-transition);
+  transition: var(--transition-normal);
 }
 
 .video-info {
@@ -180,8 +172,8 @@
 
 .video-category {
   display: inline-block;
-  background: var(--vc-pale);
-  color: var(--vc-primary);
+  background: var(--color-accent-light);
+  color: var(--color-accent);
   padding: 4px 10px;
   border-radius: 12px;
   font-size: 11px;
@@ -190,14 +182,14 @@
 }
 
 .video-info h3 {
-  color: var(--vc-dark);
+  color: var(--text-primary);
   font-size: 16px;
   margin: 0 0 8px 0;
   line-height: 1.3;
 }
 
 .video-info p {
-  color: var(--vc-gray-medium);
+  color: var(--text-secondary);
   font-size: 13px;
   line-height: 1.5;
   margin: 0;
@@ -218,28 +210,30 @@
   font-size: 64px;
   display: block;
   margin-bottom: 16px;
+  color: var(--text-muted);
 }
 
 .no-results p {
-  color: var(--vc-gray-medium);
+  color: var(--text-secondary);
   font-size: 16px;
   margin-bottom: 20px;
 }
 
 .btn-clear-search {
-  background: var(--vc-secondary);
-  color: var(--vc-white);
+  background: var(--color-accent);
+  color: #000000;
   padding: 12px 24px;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: var(--vc-transition);
+  transition: var(--transition-normal);
 }
 
 .btn-clear-search:hover {
-  background: var(--vc-primary);
+  background: var(--color-accent-hover);
+  transform: translateY(-2px);
 }
 
 /* Modal de Video */
@@ -249,7 +243,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.9);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -264,14 +258,16 @@
 }
 
 .video-modal-content {
-  background: var(--vc-white);
-  border-radius: 16px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-color);
   max-width: 800px;
   width: 100%;
   max-height: 90vh;
   overflow: hidden;
   position: relative;
   animation: slideUp 0.3s ease;
+  box-shadow: var(--shadow-lg);
 }
 
 @keyframes slideUp {
@@ -291,9 +287,9 @@
   right: 12px;
   width: 36px;
   height: 36px;
-  background: rgba(0, 0, 0, 0.7);
-  color: var(--vc-white);
-  border: none;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
   border-radius: 50%;
   font-size: 18px;
   cursor: pointer;
@@ -301,11 +297,13 @@
   align-items: center;
   justify-content: center;
   z-index: 10;
-  transition: var(--vc-transition);
+  transition: var(--transition-normal);
 }
 
 .video-modal-close:hover {
-  background: rgba(0, 0, 0, 0.9);
+  background: var(--error-color);
+  border-color: var(--error-color);
+  color: var(--text-primary);
 }
 
 .video-embed-container {
@@ -333,13 +331,13 @@
 }
 
 .video-modal-info h2 {
-  color: var(--vc-dark);
+  color: var(--text-primary);
   font-size: 20px;
   margin: 0 0 12px 0;
 }
 
 .video-modal-info p {
-  color: var(--vc-gray-medium);
+  color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.6;
   margin: 0 0 16px 0;
@@ -352,20 +350,21 @@
 }
 
 .video-meta span {
-  color: var(--vc-gray-medium);
+  color: var(--text-secondary);
   font-size: 13px;
 }
 
 /* Footer */
 .classroom-footer {
-  background: var(--vc-dark);
+  background: var(--bg-surface);
   padding: 24px 20px;
   text-align: center;
   margin-top: 40px;
+  border-top: 1px solid var(--border-color);
 }
 
 .classroom-footer p {
-  color: var(--vc-light);
+  color: var(--text-secondary);
   font-size: 14px;
   margin: 0;
 }
@@ -441,7 +440,7 @@
   }
 
   .video-modal-content {
-    border-radius: 16px 16px 0 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
     max-height: 85vh;
   }
 

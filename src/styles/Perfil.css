@@ -1,48 +1,31 @@
 /* 
  * Estilos para el componente Perfil
- * Gestión de perfil de usuario con subida de documentos
+ * Rediseño Premium/Moderno - Minimalismo Dark Mode
  */
-
-/* Variables CSS */
-:root {
-  --perfil-primary: #2E7D32;
-  --perfil-secondary: #4CAF50;
-  --perfil-light: #81C784;
-  --perfil-pale: #C8E6C9;
-  --perfil-dark: #1B5E20;
-  --perfil-white: #FFFFFF;
-  --perfil-off-white: #F5F5F5;
-  --perfil-gray-light: #E0E0E0;
-  --perfil-gray-medium: #757575;
-  --perfil-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  --perfil-shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.15);
-  --perfil-radius: 12px;
-  --perfil-transition: all 0.3s ease;
-}
 
 /* Contenedor principal */
 .perfil-container {
   min-height: 100vh;
-  background: linear-gradient(180deg, var(--perfil-pale) 0%, var(--perfil-off-white) 30%, var(--perfil-white) 100%);
+  background: var(--bg-main);
   padding-bottom: 40px;
 }
 
 /* Header */
 .perfil-header {
-  background: linear-gradient(135deg, var(--perfil-primary), var(--perfil-secondary));
+  background: var(--bg-surface);
   padding: 24px 20px;
   text-align: center;
-  box-shadow: var(--perfil-shadow);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .perfil-header h1 {
-  color: var(--perfil-white);
+  color: var(--text-primary);
   font-size: 24px;
   margin: 0 0 8px 0;
 }
 
 .perfil-header p {
-  color: var(--perfil-pale);
+  color: var(--text-secondary);
   font-size: 14px;
   margin: 0;
 }
@@ -52,7 +35,7 @@
   max-width: 600px;
   margin: 16px auto;
   padding: 12px 20px;
-  border-radius: var(--perfil-radius);
+  border-radius: var(--radius-md);
   text-align: center;
   font-size: 14px;
   font-weight: 500;
@@ -71,21 +54,21 @@
 }
 
 .notificacion-success {
-  background: #E8F5E9;
-  color: #2E7D32;
-  border: 1px solid #A5D6A7;
+  background: rgba(143, 188, 143, 0.1);
+  color: var(--color-accent);
+  border: 1px solid rgba(143, 188, 143, 0.3);
 }
 
 .notificacion-error {
-  background: #FFEBEE;
-  color: #C62828;
-  border: 1px solid #EF9A9A;
+  background: rgba(239, 83, 80, 0.1);
+  color: var(--error-color);
+  border: 1px solid rgba(239, 83, 80, 0.3);
 }
 
 .notificacion-info {
-  background: #E3F2FD;
-  color: #1565C0;
-  border: 1px solid #90CAF9;
+  background: rgba(100, 181, 246, 0.1);
+  color: var(--info-color);
+  border: 1px solid rgba(100, 181, 246, 0.3);
 }
 
 /* Contenido principal */
@@ -97,23 +80,23 @@
 
 /* Sección */
 .perfil-section {
-  background: var(--perfil-white);
-  border-radius: var(--perfil-radius);
-  box-shadow: var(--perfil-shadow);
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
   padding: 24px;
   margin-bottom: 24px;
 }
 
 .perfil-section h2 {
-  color: var(--perfil-dark);
+  color: var(--text-primary);
   font-size: 18px;
   margin: 0 0 16px 0;
   padding-bottom: 12px;
-  border-bottom: 2px solid var(--perfil-pale);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .section-description {
-  color: var(--perfil-gray-medium);
+  color: var(--text-secondary);
   font-size: 14px;
   margin-bottom: 20px;
 }
@@ -135,29 +118,30 @@
 }
 
 .form-group label {
-  color: var(--perfil-dark);
+  color: var(--text-secondary);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   margin-bottom: 8px;
 }
 
 .form-group input {
-  padding: 12px 16px;
-  border: 2px solid var(--perfil-gray-light);
-  border-radius: 8px;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0;
   font-size: 14px;
-  transition: var(--perfil-transition);
-  background: var(--perfil-white);
+  transition: var(--transition-normal);
+  background: transparent;
+  color: var(--text-primary);
 }
 
 .form-group input:focus {
   outline: none;
-  border-color: var(--perfil-secondary);
-  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+  border-bottom-color: var(--color-accent);
 }
 
 .form-group input::placeholder {
-  color: var(--perfil-gray-medium);
+  color: var(--text-muted);
 }
 
 /* Grid de documentos */
@@ -168,25 +152,27 @@
 }
 
 .documento-card {
-  background: var(--perfil-off-white);
-  border: 2px dashed var(--perfil-gray-light);
-  border-radius: var(--perfil-radius);
+  background: var(--bg-main);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-lg);
   padding: 20px;
   text-align: center;
-  transition: var(--perfil-transition);
+  transition: var(--transition-normal);
 }
 
 .documento-card:hover {
-  border-color: var(--perfil-secondary);
+  border-color: var(--color-accent);
+  border-style: solid;
 }
 
 .documento-icon {
   font-size: 40px;
   margin-bottom: 12px;
+  color: var(--color-accent);
 }
 
 .documento-card h3 {
-  color: var(--perfil-dark);
+  color: var(--text-primary);
   font-size: 14px;
   margin: 0 0 16px 0;
 }
@@ -199,13 +185,13 @@
 }
 
 .file-name {
-  background: var(--perfil-white);
+  background: var(--bg-surface);
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
-  color: var(--perfil-gray-medium);
+  color: var(--text-secondary);
   word-break: break-all;
-  border: 1px solid var(--perfil-gray-light);
+  border: 1px solid var(--border-color);
 }
 
 .documento-actions {
@@ -218,29 +204,29 @@
 .btn-eliminar {
   padding: 8px 12px;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: var(--perfil-transition);
+  transition: var(--transition-normal);
 }
 
 .btn-ver {
-  background: var(--perfil-secondary);
-  color: var(--perfil-white);
+  background: var(--color-accent);
+  color: #000000;
 }
 
 .btn-ver:hover {
-  background: var(--perfil-primary);
+  background: var(--color-accent-hover);
 }
 
 .btn-eliminar {
-  background: #FFEBEE;
-  color: #C62828;
+  background: rgba(239, 83, 80, 0.1);
+  color: var(--error-color);
 }
 
 .btn-eliminar:hover {
-  background: #FFCDD2;
+  background: rgba(239, 83, 80, 0.2);
 }
 
 /* Upload */
@@ -257,16 +243,16 @@
   align-items: center;
   gap: 8px;
   padding: 16px 24px;
-  background: var(--perfil-white);
-  border: 2px dashed var(--perfil-secondary);
-  border-radius: 8px;
+  background: var(--bg-main);
+  border: 1px dashed var(--color-accent);
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: var(--perfil-transition);
+  transition: var(--transition-normal);
   width: 100%;
 }
 
 .upload-label:hover {
-  background: var(--perfil-pale);
+  background: var(--color-accent-light);
   border-style: solid;
 }
 
@@ -276,16 +262,17 @@
 
 .upload-icon {
   font-size: 28px;
+  color: var(--color-accent);
 }
 
 .upload-label span:last-child {
-  color: var(--perfil-secondary);
+  color: var(--color-accent);
   font-size: 13px;
   font-weight: 600;
 }
 
 .upload-hint {
-  color: var(--perfil-gray-medium);
+  color: var(--text-muted);
   font-size: 11px;
   margin: 0;
 }
@@ -297,26 +284,28 @@
 }
 
 .btn-guardar {
-  background: linear-gradient(135deg, var(--perfil-secondary), var(--perfil-primary));
-  color: var(--perfil-white);
+  background: var(--color-accent);
+  color: #000000;
   padding: 14px 40px;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: var(--perfil-transition);
-  box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+  transition: var(--transition-normal);
+  box-shadow: var(--shadow-accent);
 }
 
 .btn-guardar:hover:not(:disabled) {
+  background: var(--color-accent-hover);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+  box-shadow: 0 6px 20px rgba(143, 188, 143, 0.3);
 }
 
 .btn-guardar:disabled {
   opacity: 0.7;
   cursor: not-allowed;
+  background: var(--border-color);
 }
 
 /* ========================================
@@ -357,7 +346,7 @@
   }
 
   .form-group input {
-    padding: 10px 12px;
+    padding: 10px 0;
     font-size: 14px;
   }
 

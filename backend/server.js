@@ -72,8 +72,8 @@ const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
   console.log('========================================');
-  console.log('🌱 Servidor EcoArroz iniciado');
-  console.log(`📡 Puerto: http://localhost:${PORT}`);
-  console.log(`🔗 API: http://localhost:${PORT}/api`);
+  console.log(' Servidor EcoArroz iniciado');
+  console.log(` Puerto: http://localhost:${PORT}`);
+  console.log(` API: http://localhost:${PORT}/api`);
   console.log('========================================');
 });

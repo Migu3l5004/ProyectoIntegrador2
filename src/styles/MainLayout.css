@@ -1,13 +1,13 @@
 /* 
  * Estilos para el componente MainLayout
- * Contenedor principal que combina navegación y contenido
+ * Rediseño Premium/Moderno - Minimalismo Dark Mode
  */
 
 /* Contenedor principal */
 .main-layout {
   display: flex;
   min-height: 100vh;
-  background: #F5F5F5;
+  background: var(--bg-main);
 }
 
 /* Contenido principal */
@@ -16,6 +16,7 @@
   margin-left: 280px;
   min-height: 100vh;
   transition: margin-left 0.3s ease;
+  background: var(--bg-main);
 }
 
 /* Media Query - Mobile First */

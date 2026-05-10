@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import './Navigation.css';
+import NavigationVista from '../jsxVistas/NavigationVista';
 
 /**
  * Navigation - Componente de navegación lateral
@@ -32,7 +32,7 @@ function Navigation({
   /**
    * Maneja el cierre de sesión
    */
-  const handleLogout = () => {
+  const handleLogoutClick = () => {
     setIsUserMenuOpen(false);
     onLogout();
     // Cerrar menú en móvil
@@ -62,7 +62,7 @@ function Navigation({
         onNavigate('configuracion');
         break;
       case 'cerrar':
-        handleLogout();
+        handleLogoutClick();
         break;
       default:
         break;
@@ -74,108 +74,17 @@ function Navigation({
   };
 
   return (
-    <>
-      {/* Botón hamburguesa para móvil */}
-      <button 
-        className={`nav-toggle ${isOpen ? 'active' : ''}`}
-        onClick={onToggle}
-        aria-label="Menú de navegación"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      {/* Overlay para cerrar menú en móvil */}
-      <div 
-        className={`nav-overlay ${isOpen ? 'active' : ''}`}
-        onClick={onToggle}
-      />
-
-      {/* Barra de navegación lateral */}
-      <nav className={`navigation-container ${isOpen ? 'open' : ''}`}>
-        {/* Header con logo */}
-        <div className="nav-header">
-          <div className="nav-logo">
-            <div className="nav-logo-icon">🌱</div>
-            <div>
-              <div className="nav-logo-text">EcoArroz</div>
-              <div className="nav-logo-subtitle">Gestión Ecológica</div>
-            </div>
-          </div>
-        </div>
-
-        {/* Menú de navegación */}
-        <div className="nav-menu">
-          <button 
-            className={`nav-item ${currentView === 'dashboard' ? 'active' : ''}`}
-            onClick={() => handleNavClick('dashboard')}
-          >
-            <span className="nav-icon">📋</span>
-            <span>Catálogo MIP</span>
-          </button>
-
-          <button 
-            className={`nav-item ${currentView === 'classroom' ? 'active' : ''}`}
-            onClick={() => handleNavClick('classroom')}
-          >
-            <span className="nav-icon">📚</span>
-            <span>Aula Virtual</span>
-          </button>
-        </div>
-
-        {/* Footer con usuario y cerrar sesión */}
-        <div className="nav-footer">
-          {/* Menú de usuario con dropdown */}
-          <div className="nav-user-menu-container">
-            <button 
-              className="nav-user-button"
-              onClick={toggleUserMenu}
-              aria-expanded={isUserMenuOpen}
-            >
-              <div className="nav-user-avatar">👤</div>
-              <div className="nav-user-info">
-                <div className="nav-user-name">
-                  {userData?.nombreCompleto || 'Usuario'}
-                </div>
-                {userData?.nombreFinca && (
-                  <div className="nav-user-farm">
-                    🏡 {userData.nombreFinca}
-                  </div>
-                )}
-              </div>
-              <span className={`nav-user-arrow ${isUserMenuOpen ? 'open' : ''}`}>▼</span>
-            </button>
-            
-            {/* Dropdown del menú de usuario */}
-            <div className={`nav-user-dropdown ${isUserMenuOpen ? 'open' : ''}`}>
-              <button 
-                className="dropdown-item"
-                onClick={() => handleUserMenuClick('perfil')}
-              >
-                <span className="dropdown-icon">👤</span>
-                <span>Perfil del usuario</span>
-              </button>
-              <button 
-                className="dropdown-item"
-                onClick={() => handleUserMenuClick('configuracion')}
-              >
-                <span className="dropdown-icon">⚙️</span>
-                <span>Configuración</span>
-              </button>
-              <div className="dropdown-divider"></div>
-              <button 
-                className="dropdown-item dropdown-item-danger"
-                onClick={() => handleUserMenuClick('cerrar')}
-              >
-                <span className="dropdown-icon">🚪</span>
-                <span>Cerrar sesión</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </nav>
-    </>
+    <NavigationVista 
+      currentView={currentView} 
+      onNavigate={handleNavClick}
+      userData={userData}
+      onLogout={handleLogoutClick}
+      isOpen={isOpen}
+      onToggle={onToggle}
+      isUserMenuOpen={isUserMenuOpen}
+      toggleUserMenu={toggleUserMenu}
+      handleUserMenuClick={handleUserMenuClick}
+    />
   );
 }
 

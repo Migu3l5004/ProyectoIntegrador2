@@ -1,34 +1,7 @@
 /* 
  * Estilos para el componente Login
- * Diseño ecológico/agrícola con tonos verdes
- * 100% Responsive - Optimizado para móvil
+ * Rediseño Premium/Moderno - Minimalismo Dark Mode
  */
-
-/* Variables CSS - Paleta de colores ecológica */
-:root {
-  --primary-green: #2E7D32;
-  --secondary-green: #4CAF50;
-  --light-green: #81C784;
-  --pale-green: #C8E6C9;
-  --dark-green: #1B5E20;
-  --white: #FFFFFF;
-  --off-white: #F5F5F5;
-  --gray-light: #E0E0E0;
-  --gray-medium: #757575;
-  --error-red: #D32F2F;
-  --success-green: #388E3C;
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  --shadow-hover: 0 6px 25px rgba(0, 0, 0, 0.15);
-  --border-radius: 12px;
-  --transition: all 0.3s ease;
-}
-
-/* Reset básico */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
 
 /* Contenedor principal */
 .login-container {
@@ -36,7 +9,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--pale-green) 0%, var(--off-white) 50%, var(--white) 100%);
+  background: var(--bg-main);
   padding: 20px;
   position: relative;
   overflow: hidden;
@@ -57,8 +30,9 @@
 .rice-plant-right {
   position: absolute;
   font-size: 80px;
-  opacity: 0.15;
+  opacity: 0.05;
   animation: sway 3s ease-in-out infinite;
+  color: var(--color-accent);
 }
 
 .rice-plant-left {
@@ -77,8 +51,9 @@
 .leaf {
   position: absolute;
   font-size: 40px;
-  opacity: 0.1;
+  opacity: 0.03;
   animation: float 4s ease-in-out infinite;
+  color: var(--color-accent);
 }
 
 .leaf-1 {
@@ -113,9 +88,9 @@
 
 /* Tarjeta del formulario */
 .login-card {
-  background: var(--white);
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow);
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
   padding: 40px;
   width: 100%;
   max-width: 420px;
@@ -144,14 +119,14 @@
 .success-icon {
   width: 80px;
   height: 80px;
-  background: var(--secondary-green);
+  background: var(--color-accent);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 24px;
   font-size: 40px;
-  color: var(--white);
+  color: #000000;
   animation: scaleIn 0.4s ease-out;
 }
 
@@ -165,22 +140,22 @@
 }
 
 .success-card h2 {
-  color: var(--dark-green);
+  color: var(--text-primary);
   font-size: 28px;
   margin-bottom: 16px;
 }
 
 .success-card p {
-  color: var(--gray-medium);
+  color: var(--text-secondary);
   margin-bottom: 8px;
   line-height: 1.6;
 }
 
 .user-email {
   font-weight: 600;
-  color: var(--primary-green) !important;
+  color: var(--color-accent) !important;
   padding: 8px 16px;
-  background: var(--pale-green);
+  background: var(--color-accent-light);
   border-radius: 20px;
   display: inline-block;
   margin: 16px 0 24px !important;
@@ -195,34 +170,35 @@
 .logo-container {
   width: 80px;
   height: 80px;
-  background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+  background: var(--color-accent-light);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 16px;
-  box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+  border: 1px solid var(--border-color);
 }
 
 .logo-icon {
   font-size: 40px;
+  color: var(--color-accent);
 }
 
 .login-header h1 {
-  color: var(--dark-green);
+  color: var(--text-primary);
   font-size: 32px;
   font-weight: 700;
   margin-bottom: 4px;
 }
 
 .subtitle {
-  color: var(--primary-green);
+  color: var(--color-accent);
   font-size: 16px;
   font-weight: 500;
 }
 
 .location {
-  color: var(--gray-medium);
+  color: var(--text-secondary);
   font-size: 14px;
   margin-top: 4px;
 }
@@ -241,47 +217,48 @@
 }
 
 .form-group label {
-  color: var(--dark-green);
+  color: var(--text-secondary);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .form-input {
-  padding: 14px 16px;
-  border: 2px solid var(--gray-light);
-  border-radius: 8px;
+  padding: 14px 0;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0;
   font-size: 16px;
-  transition: var(--transition);
-  background: var(--off-white);
-  color: var(--dark-green);
+  transition: var(--transition-normal);
+  background: transparent;
+  color: var(--text-primary);
+  width: 100%;
 }
 
 .form-input::placeholder {
-  color: var(--gray-medium);
+  color: var(--text-muted);
   opacity: 0.7;
 }
 
 .form-input:focus {
   outline: none;
-  border-color: var(--secondary-green);
-  background: var(--white);
-  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
+  border-bottom-color: var(--color-accent);
+  background: transparent;
 }
 
 .form-input:disabled {
-  background: var(--gray-light);
+  color: var(--text-muted);
   cursor: not-allowed;
 }
 
 /* Mensaje de error */
 .error-message {
-  background: #FFEBEE;
-  color: var(--error-red);
+  background: rgba(239, 83, 80, 0.1);
+  color: var(--error-color);
   padding: 12px 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 14px;
   text-align: center;
-  border-left: 4px solid var(--error-red);
+  border-left: 3px solid var(--error-color);
   animation: shake 0.4s ease-in-out;
 }
 
@@ -299,24 +276,24 @@
 
 /* Botón de envío */
 .submit-btn {
-  background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
-  color: var(--white);
+  background: var(--color-accent);
+  color: #000000;
   padding: 16px 24px;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: var(--transition);
+  transition: var(--transition-normal);
   margin-top: 8px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .submit-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
-  box-shadow: var(--shadow-hover);
+  background: var(--color-accent-hover);
   transform: translateY(-2px);
+  box-shadow: var(--shadow-accent);
 }
 
 .submit-btn:active:not(:disabled) {
@@ -324,27 +301,28 @@
 }
 
 .submit-btn:disabled {
-  background: var(--gray-medium);
+  background: var(--border-color);
+  color: var(--text-muted);
   cursor: not-allowed;
   opacity: 0.7;
 }
 
 /* Botón de cerrar sesión */
 .logout-btn {
-  background: var(--error-red);
-  color: var(--white);
+  background: transparent;
+  color: var(--error-color);
   padding: 14px 32px;
-  border: none;
-  border-radius: 8px;
+  border: 1px solid var(--error-color);
+  border-radius: var(--radius-md);
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: var(--transition);
+  transition: var(--transition-normal);
 }
 
 .logout-btn:hover {
-  background: #C62828;
-  box-shadow: var(--shadow-hover);
+  background: var(--error-color);
+  color: var(--text-primary);
 }
 
 /* Pie del formulario */
@@ -355,38 +333,39 @@
 
 .demo-hint {
   font-size: 13px;
-  color: var(--gray-medium);
-  background: var(--pale-green);
+  color: var(--text-secondary);
+  background: var(--bg-main);
   padding: 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
 }
 
 .demo-hint span {
-  color: var(--primary-green);
+  color: var(--color-accent);
   font-weight: 600;
 }
 
 .register-link {
   margin-top: 16px;
   font-size: 14px;
-  color: var(--gray-medium);
+  color: var(--text-secondary);
 }
 
 .link-btn {
   background: none;
   border: none;
-  color: var(--primary-green);
+  color: var(--color-accent);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   text-decoration: underline;
   padding: 0;
   margin-left: 4px;
-  transition: var(--transition);
+  transition: var(--transition-fast);
 }
 
 .link-btn:hover {
-  color: var(--dark-green);
+  color: var(--color-accent-hover);
 }
 
 /* ========================================
@@ -429,7 +408,7 @@
 
   .login-card {
     padding: 28px 20px;
-    border-radius: 16px;
+    border-radius: var(--radius-xl);
   }
 
   .logo-container {
@@ -464,7 +443,7 @@
   }
 
   .form-input {
-    padding: 12px 14px;
+    padding: 12px 0;
     font-size: 15px;
   }
 
@@ -523,7 +502,7 @@
   }
 
   .form-input {
-    padding: 10px 12px;
+    padding: 10px 0;
     font-size: 14px;
   }
 
@@ -569,7 +548,7 @@
   }
 
   .form-input {
-    padding: 10px 12px;
+    padding: 10px 0;
   }
 
   .submit-btn {
