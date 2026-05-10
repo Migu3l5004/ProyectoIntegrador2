@@ -95,9 +95,6 @@ function Configuracion({ userData, onLogout }) {
     }
   };
 
-  /**
-   * Guarda preferencias de notificación
-   */
   const handleGuardarNotificaciones = () => {
     setGuardando(true);
     setTimeout(() => {
